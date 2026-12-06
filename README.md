@@ -39,8 +39,8 @@
 ## 動作環境
 
 - OS: macOS 13+/Windows 10+/Ubuntu 22.04+（x64/ARM64）
-- Node.js: 18.x 推奨（例: nvm を利用する場合は `nvm use 18`）
-- npm: 9 以上（Node 18 同梱）
+- Node.js: 20.19.x、22.13.x 以降、または 24 以上（例: nvm を利用する場合は `nvm use 22`）
+- npm: 9 以上（Node.js に同梱）
 - Docker Desktop: 最新版（Compose v2 同梱）
    - インストール: https://www.docker.com/products/docker-desktop/
 - Git: 2.30 以上
@@ -81,7 +81,7 @@ npm run seed
 - バックエンド: http://localhost:5001/api/health
 
 ### 前提条件
-- Node.js v18 以上
+- Node.js 20.19.x、22.13.x 以降、または 24 以上
 - Docker & Docker Compose
 - Git
 
@@ -178,6 +178,7 @@ pocket-insight/
 │   │   ├── App.tsx        # メインコンポーネント
 │   │   └── main.tsx
 │   ├── vite.config.ts
+│   ├── eslint.config.js
 │   ├── tsconfig.json
 │   ├── package.json
 │   └── index.html
@@ -194,7 +195,7 @@ git clone https://github.com/fermentedsoybean7110/pocket_insight.git pocket-insi
 │   ├── tsconfig.json
 │   ├── package.json
 │   ├── .env.example
-│   ├── .eslintrc.json
+│   ├── eslint.config.js
 │   └── .prettierrc.json
 │
 ├── docker-compose.yml      # MongoDB コンテナ定義
