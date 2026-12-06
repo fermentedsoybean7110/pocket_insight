@@ -1,16 +1,27 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { CATEGORIES } from '../constants/categories';
+import { CATEGORIES, type Category } from '../constants/categories';
 import '../styles/ExpenseForm.css';
 
-const API_URL = (import.meta as any).env?.VITE_API_URL || 'http://localhost:5001/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
 
 interface ExpenseFormProps {
   onExpenseAdded: () => void;
 }
 
+interface ExpenseFormState {
+  date: string;
+  amount: string;
+  category: Category;
+  description: string;
+}
+
+/** 支出の入力・登録フォームを表示する。
+ * @param onExpenseAdded () => void - 登録成功後に呼び出す通知 callback。
+ * @returns JSX.Element - 支出入力フォーム。
+ */
 function ExpenseForm({ onExpenseAdded }: ExpenseFormProps) {
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<ExpenseFormState>({
     date: new Date().toISOString().split('T')[0],
     amount: '',
     category: CATEGORIES[0],
@@ -19,6 +30,10 @@ function ExpenseForm({ onExpenseAdded }: ExpenseFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  /** 入力値を検証し、支出を API に登録する。
+   * @param e React.FormEvent - フォーム送信イベント。
+   * @returns Promise<void> - 登録処理の完了を表す Promise。
+   */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -46,8 +61,11 @@ function ExpenseForm({ onExpenseAdded }: ExpenseFormProps) {
       });
 
       onExpenseAdded();
-    } catch (err: any) {
-      setError(err.response?.data?.error?.message || '登録に失敗しました');
+    } catch (err: unknown) {
+      const message = axios.isAxiosError<{ error?: { message?: string } }>(err)
+        ? err.response?.data?.error?.message
+        : undefined;
+      setError(message || '登録に失敗しました');
       console.error('Error adding expense:', err);
     } finally {
       setLoading(false);
@@ -87,7 +105,9 @@ function ExpenseForm({ onExpenseAdded }: ExpenseFormProps) {
           <select
             id="category"
             value={form.category}
-            onChange={(e) => setForm({ ...form, category: e.target.value })}
+            onChange={(e) =>
+              setForm({ ...form, category: e.target.value as Category })
+            }
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>

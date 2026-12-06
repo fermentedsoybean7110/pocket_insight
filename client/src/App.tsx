@@ -20,8 +20,11 @@ export interface Summary {
   count: number;
 }
 
-const API_URL = (import.meta as any).env?.VITE_API_URL || 'http://localhost:5001/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
 
+/** 支出一覧と月次集計を管理し、アプリケーションのメイン画面を表示する。
+ * @returns JSX.Element - Pocket Insight のメイン画面。
+ */
 function App() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
@@ -33,6 +36,9 @@ function App() {
     fetchSummary();
   }, [month]);
 
+  /** 支出一覧を API から取得して画面の状態を更新する。
+   * @returns Promise<void> - 取得と状態更新の完了を表す Promise。
+   */
   const fetchExpenses = async () => {
     try {
       setLoading(true);
@@ -45,6 +51,9 @@ function App() {
     }
   };
 
+  /** 選択中の月の集計を API から取得して画面の状態を更新する。
+   * @returns Promise<void> - 取得と状態更新の完了を表す Promise。
+   */
   const fetchSummary = async () => {
     try {
       const res = await axios.get(`${API_URL}/expenses/summary/${month}`);
@@ -54,11 +63,17 @@ function App() {
     }
   };
 
+  /** 支出登録後に一覧と月次集計を再取得する。
+   * @returns void
+   */
   const handleExpenseAdded = () => {
     fetchExpenses();
     fetchSummary();
   };
 
+  /** 支出削除後に一覧と月次集計を再取得する。
+   * @returns void
+   */
   const handleExpenseDeleted = () => {
     fetchExpenses();
     fetchSummary();

@@ -3,14 +3,23 @@ import axios from 'axios';
 import { Expense } from '../App';
 import '../styles/ExpenseList.css';
 
-const API_URL = (import.meta as any).env?.VITE_API_URL || 'http://localhost:5001/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
 
 interface ExpenseListProps {
   expenses: Expense[];
   onExpenseDeleted: () => void;
 }
 
+/** 支出一覧を表示し、各支出の削除操作を提供する。
+ * @param expenses Expense[] - 表示する支出の一覧。
+ * @param onExpenseDeleted () => void - 削除成功後に呼び出す通知 callback。
+ * @returns JSX.Element - 支出一覧または空状態の表示。
+ */
 function ExpenseList({ expenses, onExpenseDeleted }: ExpenseListProps) {
+  /** 確認後に指定された支出を削除する。
+   * @param id string - 削除対象の支出 ID。
+   * @returns Promise<void> - 削除処理の完了を表す Promise。
+   */
   const handleDelete = async (id: string) => {
     if (window.confirm('削除しますか？')) {
       try {
