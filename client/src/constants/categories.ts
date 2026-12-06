@@ -10,3 +10,5 @@ export const CATEGORIES = [
   '教育',
   'その他',
 ] as const;
+
+export type Category = (typeof CATEGORIES)[number];
