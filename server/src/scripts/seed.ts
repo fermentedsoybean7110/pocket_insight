@@ -32,6 +32,9 @@ const sampleExpenses = [
   { date: new Date('2025-12-25'), amount: 10000, category: '食費', description: 'クリスマスディナー' },
 ];
 
+/** 既存の支出データを削除し、サンプルデータを MongoDB に登録する。
+ * @returns Promise<void> - DB 接続・登録・切断の完了を表す Promise。
+ */
 async function seed() {
   try {
     const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/pocket_insight';

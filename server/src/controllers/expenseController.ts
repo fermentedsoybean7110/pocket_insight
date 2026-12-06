@@ -7,7 +7,11 @@ import {
   queryExpensesSchema,
 } from '../validation/schemas.js';
 
-// GET: 全支出取得（フィルタ対応）
+/** クエリの期間・カテゴリ条件で支出を絞り込み、日付の降順で返す。
+ * @param req Request - `from`、`to`、`category` を含む Express request。
+ * @param res Response - HTTP 応答。入力不正時は 400、成功時は 200。
+ * @returns Promise<Response | undefined> - エラー応答、または応答完了後の Promise。
+ */
 export async function getExpenses(req: Request, res: Response) {
   const parsed = queryExpensesSchema.safeParse(req.query);
 
@@ -39,7 +43,11 @@ export async function getExpenses(req: Request, res: Response) {
   res.json(expenses);
 }
 
-// POST: 新規支出作成
+/** リクエスト body を検証し、新しい支出を保存する。
+ * @param req Request - 作成する支出データを含む Express request。
+ * @param res Response - HTTP 応答。入力不正時は 400、作成成功時は 201。
+ * @returns Promise<Response | undefined> - エラー応答、または応答完了後の Promise。
+ */
 export async function createExpense(req: Request, res: Response) {
   const parsed = createExpenseSchema.safeParse(req.body);
 
@@ -59,7 +67,11 @@ export async function createExpense(req: Request, res: Response) {
   res.status(201).json(expense);
 }
 
-// GET: 月別集計
+/** 指定月の合計金額・カテゴリ別金額・件数を集計する。
+ * @param req Request - `YYYY-MM` 形式の `month` route parameter を含む request。
+ * @param res Response - HTTP 応答。形式不正時は 400、成功時は 200。
+ * @returns Promise<Response | undefined> - エラー応答、または応答完了後の Promise。
+ */
 export async function getSummary(req: Request, res: Response) {
   const { month } = req.params;
 
@@ -93,7 +105,11 @@ export async function getSummary(req: Request, res: Response) {
   res.json({ total, summary, count: expenses.length });
 }
 
-// PUT: 支出更新
+/** 指定 ID の支出を更新し、更新後のデータを返す。
+ * @param req Request - `id` route parameter と更新データを含む Express request。
+ * @param res Response - HTTP 応答。入力不正時は 400、未発見時は 404、成功時は 200。
+ * @returns Promise<Response | undefined> - エラー応答、または応答完了後の Promise。
+ */
 export async function updateExpense(req: Request, res: Response) {
   const { id } = req.params;
   const parsed = updateExpenseSchema.safeParse(req.body);
@@ -125,7 +141,11 @@ export async function updateExpense(req: Request, res: Response) {
   res.json(expense);
 }
 
-// DELETE: 支出削除
+/** 指定 ID の支出を削除する。
+ * @param req Request - 削除対象の `id` route parameter を含む Express request。
+ * @param res Response - HTTP 応答。未発見時は 404、削除成功時は 200。
+ * @returns Promise<Response | undefined> - エラー応答、または応答完了後の Promise。
+ */
 export async function deleteExpense(req: Request, res: Response) {
   const { id } = req.params;
 

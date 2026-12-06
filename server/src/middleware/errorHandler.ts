@@ -5,6 +5,13 @@ interface ErrorWithCode extends Error {
   statusCode?: number;
 }
 
+/** Express のエラーを共通 JSON 形式に変換して応答する。
+ * @param err ErrorWithCode - statusCode/code を持つ可能性のあるエラー。
+ * @param req Request - エラーが発生した Express request。
+ * @param res Response - クライアントへエラー応答を返す Response。
+ * @param _next NextFunction - Express middleware chain の次関数（この handler では未使用）。
+ * @returns void - HTTP 応答を送信する。
+ */
 export function errorHandler(
   err: ErrorWithCode,
   req: Request,

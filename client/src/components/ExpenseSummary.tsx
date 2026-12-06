@@ -12,6 +12,12 @@ interface ExpenseSummaryProps {
   summary: Summary | null;
 }
 
+/** 選択月の支出合計・件数・カテゴリ別内訳を表示する。
+ * @param month string - 集計対象月（YYYY-MM）。
+ * @param setMonth (month: string) => void - 選択月を更新する callback。
+ * @param summary Summary | null - 集計結果。null の場合は読み込み表示。
+ * @returns JSX.Element - 月別集計とカテゴリ別内訳。
+ */
 function ExpenseSummary({ month, setMonth, summary }: ExpenseSummaryProps) {
   if (!summary) {
     return <div className="loading">集計データを読み込み中...</div>;
