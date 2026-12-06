@@ -5,19 +5,6 @@ import { Expense } from '../models/Expense.js';
 // Use server/.env (default cwd when running via npm --prefix server)
 dotenv.config({ path: './.env' });
 
-const CATEGORIES = [
-  '食費',
-  '交通費',
-  '娯楽',
-  '医療',
-  '日用品',
-  '通信',
-  '住居',
-  '光熱',
-  '教育',
-  'その他',
-];
-
 const sampleExpenses = [
   // 2026年1月
   { date: new Date('2026-01-01'), amount: 1500, category: '食費', description: 'ランチ' },

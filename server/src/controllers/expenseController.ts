@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
-import { Expense } from '../models/Expense.js';
+import type { FilterQuery } from 'mongoose';
+import { Expense, type IExpense } from '../models/Expense.js';
 import {
   createExpenseSchema,
   updateExpenseSchema,
@@ -15,18 +16,19 @@ export async function getExpenses(req: Request, res: Response) {
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid query parameters',
-        details: parsed.error.errors,
+        details: parsed.error.issues,
       },
     });
   }
 
   const { from, to, category } = parsed.data;
-  const filter: Record<string, any> = {};
+  const filter: FilterQuery<IExpense> = {};
 
   if (from || to) {
-    filter.date = {};
-    if (from) filter.date.$gte = new Date(from);
-    if (to) filter.date.$lte = new Date(to);
+    const dateFilter: { $gte?: Date; $lte?: Date } = {};
+    if (from) dateFilter.$gte = new Date(from);
+    if (to) dateFilter.$lte = new Date(to);
+    filter.date = dateFilter;
   }
 
   if (category) {
@@ -46,7 +48,7 @@ export async function createExpense(req: Request, res: Response) {
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid request body',
-        details: parsed.error.errors,
+        details: parsed.error.issues,
       },
     });
   }
@@ -101,7 +103,7 @@ export async function updateExpense(req: Request, res: Response) {
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid request body',
-        details: parsed.error.errors,
+        details: parsed.error.issues,
       },
     });
   }
